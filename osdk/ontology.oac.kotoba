@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-infra-utility-connect
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.infrautilityconnect.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-infra-utility-connect")
+  (:iri-base "https://itonami.cloud/ns/infra-utility-connect#")
+
+  (class :infra-utility-connect/ServiceRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/serviceType :infra-utility-connect/siteCoordinates :infra-utility-connect/mepSignoffId :infra-utility-connect/submittedAt :infra-utility-connect/isActive])
+    (:invariant "Every ServiceRequest must reference a valid mepSignoffId and contain non-empty siteCoordinates.")
+    (:meaning "Constitutional gate G1 — validates that all utility RPC calls are well-formed before dispatching service requests."))
+
+  (class :infra-utility-connect/ProviderApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/serviceRequestId :infra-utility-connect/providerName :infra-utility-connect/approvalTimestamp :infra-utility-connect/isApproved :infra-utility-connect/conditions])
+    (:invariant "A MeterInstallation cannot exist without at least one linked ProviderApproval with isApproved=true.")
+    (:meaning "Constitutional gate G4 — ensures no meter installation proceeds without a corresponding provider approval."))
+
+  (class :infra-utility-connect/MeterInstallation
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/approvalId :infra-utility-connect/meterType :infra-utility-connect/serialNumber :infra-utility-connect/calibrationDate :infra-utility-connect/isCalibrated])
+    (:invariant "All MeterInstallation records linked to an ActivationTest must have isCalibrated=true.")
+    (:meaning "Constitutional gate G7 — enforces that all meters are calibrated before activation testing begins."))
+
+  (class :infra-utility-connect/ActivationTest
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/installationId :infra-utility-connect/testResult :infra-utility-connect/testedAt :infra-utility-connect/allServicesLive :infra-utility-connect/defectCount])
+    (:invariant "A UtilityActivationRecord with isFullyActivated=true must have allServicesLive=true on every linked ActivationTest.")
+    (:meaning "Constitutional gate G12 — final gate ensuring all services are live before the activation record is finalized."))
+
+  (class :infra-utility-connect/UtilityActivationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/activationTimestamp :infra-utility-connect/servicesConnected :infra-utility-connect/metersInstalled :infra-utility-connect/isFullyActivated :infra-utility-connect/siteId])
+    (:invariant "If a UtilityProvider's responseTimeHours exceeds the configured threshold, the associated ServiceRequest must be escalated.")
+    (:meaning "Constitutional gate G9 — monitors provider responsiveness and flags SLA violations."))
+
+  (class :infra-utility-connect/UtilityProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:infra-utility-connect/DomainGovernedArtifact])
+    (:primary-key :infra-utility-connect/entityId)
+    (:required [:infra-utility-connect/entityId :infra-utility-connect/providerName :infra-utility-connect/serviceCategory :infra-utility-connect/licenseNumber :infra-utility-connect/isActive :infra-utility-connect/responseTimeHours])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An external utility company (water department, gas company, electric company, ISP) that provides connection services."))
+
+  (relation :infra-utility-connect/serviceRequestToProviderApproval
+    (:from :infra-utility-connect/ServiceRequest)
+    (:to :infra-utility-connect/ProviderApproval)
+    (:foreign-key :infra-utility-connect/entityId))
+
+  (relation :infra-utility-connect/providerApprovalToMeterInstallation
+    (:from :infra-utility-connect/ProviderApproval)
+    (:to :infra-utility-connect/MeterInstallation)
+    (:foreign-key :infra-utility-connect/entityId))
+
+  (relation :infra-utility-connect/meterInstallationToActivationTest
+    (:from :infra-utility-connect/MeterInstallation)
+    (:to :infra-utility-connect/ActivationTest)
+    (:foreign-key :infra-utility-connect/entityId))
+
+  (relation :infra-utility-connect/activationTestToUtilityActivationRecord
+    (:from :infra-utility-connect/ActivationTest)
+    (:to :infra-utility-connect/UtilityActivationRecord)
+    (:foreign-key :infra-utility-connect/entityId))
+
+  (relation :infra-utility-connect/utilityProviderToServiceRequest
+    (:from :infra-utility-connect/UtilityProvider)
+    (:to :infra-utility-connect/ServiceRequest)
+    (:foreign-key :infra-utility-connect/entityId))
+
+  (action :infra-utility-connect/submit-service-request
+    (:target :infra-utility-connect/ServiceRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new service request for a utility connection based on MEP sign-off and site coordinates."))
+
+  (action :infra-utility-connect/grant-provider-approval
+    (:target :infra-utility-connect/ProviderApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a utility provider's approval or denial of a service request."))
+
+  (action :infra-utility-connect/record-meter-installation
+    (:target :infra-utility-connect/MeterInstallation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the installation and calibration of a utility meter at the site."))
+
+  (action :infra-utility-connect/execute-activation-test
+    (:target :infra-utility-connect/ActivationTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the final activation test to verify all utility services are live and operational."))
+
+  (action :infra-utility-connect/finalize-utility-activation
+    (:target :infra-utility-connect/UtilityActivationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces the final utility activation record confirming all services are connected and meters installed."))
+
+  (action :infra-utility-connect/register-utility-provider
+    (:target :infra-utility-connect/UtilityProvider)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new utility provider entity in the coordination system."))
+
+)
