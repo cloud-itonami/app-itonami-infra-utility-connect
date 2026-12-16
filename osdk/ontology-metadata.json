@@ -2,7 +2,7 @@
   "actionTypes": {
     "execute-activation-test": {
       "apiName": "execute-activation-test",
-      "description": "Runs the final activation test to verify all utility services are live and operational.",
+      "description": "Performs a functional test on installed meters to verify service availability.",
       "displayName": "Execute Activation Test",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "allServicesLive": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AllServicesLive",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -27,15 +27,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "defectCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DefectCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -83,6 +74,15 @@
             }
           }
         },
+        "flowRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FlowRate",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,13 +118,31 @@
             }
           }
         },
-        "installationId": {
+        "isPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InstallationId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "testResult": {
@@ -169,7 +187,7 @@
     },
     "finalize-utility-activation": {
       "apiName": "finalize-utility-activation",
-      "description": "Produces the final utility activation record confirming all services are connected and meters installed.",
+      "description": "Creates the final activation record confirming all utility services are live.",
       "displayName": "Finalize Utility Activation",
       "operations": [
         {
@@ -178,13 +196,31 @@
         }
       ],
       "parameters": {
-        "activationTimestamp": {
+        "activationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ActivationTimestamp",
+          "displayName": "ActivationDate",
           "required": true,
+          "typeClasses": []
+        },
+        "allServicesLive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllServicesLive",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,40 +312,31 @@
             }
           }
         },
-        "isFullyActivated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFullyActivated",
-          "required": false,
-          "typeClasses": []
-        },
-        "metersInstalled": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MetersInstalled",
-          "required": true,
-          "typeClasses": []
-        },
-        "servicesConnected": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ServicesConnected",
-          "required": true,
-          "typeClasses": []
-        },
-        "siteId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SiteId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +363,7 @@
     },
     "grant-provider-approval": {
       "apiName": "grant-provider-approval",
-      "description": "Records a utility provider's approval or denial of a service request.",
+      "description": "Records a utility provider's approval for a service request to proceed with connection.",
       "displayName": "Grant Provider Approval",
       "operations": [
         {
@@ -345,21 +372,30 @@
         }
       ],
       "parameters": {
-        "approvalTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ApprovalTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "conditions": {
+        "approvalConditions": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Conditions",
+          "displayName": "ApprovalConditions",
+          "required": true,
+          "typeClasses": []
+        },
+        "approvalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -452,31 +488,40 @@
             }
           }
         },
-        "isApproved": {
+        "grantedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GrantedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "isValid": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsValid",
           "required": false,
           "typeClasses": []
         },
-        "providerName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "serviceRequestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ServiceRequestId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +548,7 @@
     },
     "record-meter-installation": {
       "apiName": "record-meter-installation",
-      "description": "Logs the installation and calibration of a utility meter at the site.",
+      "description": "Logs the installation and calibration of a utility meter following provider approval.",
       "displayName": "Record Meter Installation",
       "operations": [
         {
@@ -512,21 +557,21 @@
         }
       ],
       "parameters": {
-        "approvalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ApprovalId",
-          "required": true,
-          "typeClasses": []
-        },
         "calibrationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CalibrationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -637,6 +682,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "serialNumber": {
           "dataType": {
             "type": "string"
@@ -670,7 +733,7 @@
     },
     "register-utility-provider": {
       "apiName": "register-utility-provider",
-      "description": "Registers a new utility provider entity in the coordination system.",
+      "description": "Registers a new utility provider in the coordination system with licensing details.",
       "displayName": "Register Utility Provider",
       "operations": [
         {
@@ -679,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,12 +840,12 @@
             }
           }
         },
-        "isActive": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsRegistered",
           "required": false,
           "typeClasses": []
         },
@@ -786,6 +858,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "providerName": {
           "dataType": {
             "type": "string"
@@ -795,12 +876,12 @@
           "required": true,
           "typeClasses": []
         },
-        "responseTimeHours": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResponseTimeHours",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -846,6 +927,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -950,7 +1040,25 @@
           },
           "description": "",
           "displayName": "MepSignoffId",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "serviceType": {
@@ -962,12 +1070,21 @@
           "required": true,
           "typeClasses": []
         },
-        "siteCoordinates": {
+        "siteLatitude": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SiteCoordinates",
+          "displayName": "SiteLatitude",
+          "required": true,
+          "typeClasses": []
+        },
+        "siteLongitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SiteLongitude",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-infra-utility-connect under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActivationTest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1233,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "verifiedInstallation",
+          "apiName": "meterInstallation",
           "cardinality": "ONE",
-          "displayName": "verifiedInstallation",
+          "displayName": "meterInstallation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeterInstallation.meter-installation-to-activation-test.ActivationTest",
+          "linkTypeRid": "ri.MeterInstallation.meter-install-requires-test.ActivationTest",
           "objectTypeApiName": "MeterInstallation",
           "status": "ACTIVE"
         },
@@ -1136,7 +1245,7 @@
           "apiName": "activationRecords",
           "cardinality": "MANY",
           "displayName": "activationRecords",
-          "linkTypeRid": "ri.ActivationTest.activation-test-to-utility-activation-record.UtilityActivationRecord",
+          "linkTypeRid": "ri.ActivationTest.activation-test-completes-record.UtilityActivationRecord",
           "objectTypeApiName": "UtilityActivationRecord",
           "status": "ACTIVE"
         }
@@ -1145,7 +1254,7 @@
         "aliases": [],
         "apiName": "ActivationTest",
         "datasources": [],
-        "description": "A test record verifying that all utility services are live and operational at the site.",
+        "description": "A test record verifying that utility services are live and functional after meter installation.",
         "displayName": "Activation Test",
         "icon": {
           "color": "#2D72D2",
@@ -1155,12 +1264,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allServicesLive": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AllServicesLive",
-            "rid": "ri.ActivationTest.allServicesLive",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActivationTest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1173,18 +1282,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ActivationTest.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "defectCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DefectCount",
-            "rid": "ri.ActivationTest.defectCount",
             "status": {
               "type": "active"
             },
@@ -1227,6 +1324,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flowRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FlowRate",
+            "rid": "ri.ActivationTest.flowRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1239,12 +1348,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "installationId": {
+          "isPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPassed",
+            "rid": "ri.ActivationTest.isPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InstallationId",
-            "rid": "ri.ActivationTest.installationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActivationTest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActivationTest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1442,7 @@
     "MeterInstallation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,19 +1451,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorizingApproval",
+          "apiName": "approval",
           "cardinality": "ONE",
-          "displayName": "authorizingApproval",
+          "displayName": "approval",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProviderApproval.provider-approval-to-meter-installation.MeterInstallation",
+          "linkTypeRid": "ri.ProviderApproval.approval-enables-meter-install.MeterInstallation",
           "objectTypeApiName": "ProviderApproval",
           "status": "ACTIVE"
         },
         {
-          "apiName": "tests",
+          "apiName": "activationTests",
           "cardinality": "MANY",
-          "displayName": "tests",
-          "linkTypeRid": "ri.MeterInstallation.meter-installation-to-activation-test.ActivationTest",
+          "displayName": "activationTests",
+          "linkTypeRid": "ri.MeterInstallation.meter-install-requires-test.ActivationTest",
           "objectTypeApiName": "ActivationTest",
           "status": "ACTIVE"
         }
@@ -1339,7 +1472,7 @@
         "aliases": [],
         "apiName": "MeterInstallation",
         "datasources": [],
-        "description": "A record confirming installation and calibration of a utility meter at the site.",
+        "description": "A record confirming installation and calibration of a utility meter.",
         "displayName": "Meter Installation",
         "icon": {
           "color": "#2D72D2",
@@ -1349,24 +1482,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ApprovalId",
-            "rid": "ri.MeterInstallation.approvalId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "calibrationDate": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CalibrationDate",
             "rid": "ri.MeterInstallation.calibrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeterInstallation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1457,6 +1590,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeterInstallation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeterInstallation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "serialNumber": {
             "dataType": {
               "type": "string"
@@ -1503,7 +1660,7 @@
     "ProviderApproval": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,20 +1669,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingRequest",
+          "apiName": "serviceRequest",
           "cardinality": "ONE",
-          "displayName": "originatingRequest",
+          "displayName": "serviceRequest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceRequest.service-request-to-provider-approval.ProviderApproval",
+          "linkTypeRid": "ri.ServiceRequest.service-request-has-approval.ProviderApproval",
           "objectTypeApiName": "ServiceRequest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "installations",
+          "apiName": "meterInstallations",
           "cardinality": "MANY",
-          "displayName": "installations",
-          "linkTypeRid": "ri.ProviderApproval.provider-approval-to-meter-installation.MeterInstallation",
+          "displayName": "meterInstallations",
+          "linkTypeRid": "ri.ProviderApproval.approval-enables-meter-install.MeterInstallation",
           "objectTypeApiName": "MeterInstallation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "provider",
+          "cardinality": "ONE",
+          "displayName": "provider",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.UtilityProvider.provider-grants-approval.ProviderApproval",
+          "objectTypeApiName": "UtilityProvider",
           "status": "ACTIVE"
         }
       ],
@@ -1543,24 +1709,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvalTimestamp": {
+          "approvalConditions": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ApprovalTimestamp",
-            "rid": "ri.ProviderApproval.approvalTimestamp",
+            "displayName": "ApprovalConditions",
+            "rid": "ri.ProviderApproval.approvalConditions",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "conditions": {
+          "approvalStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Conditions",
-            "rid": "ri.ProviderApproval.conditions",
+            "displayName": "ApprovalStatus",
+            "rid": "ri.ProviderApproval.approvalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProviderApproval.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1627,36 +1805,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "grantedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GrantedAt",
+            "rid": "ri.ProviderApproval.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isValid": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.ProviderApproval.isApproved",
+            "displayName": "IsValid",
+            "rid": "ri.ProviderApproval.isValid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderName",
-            "rid": "ri.ProviderApproval.providerName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProviderApproval.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serviceRequestId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceRequestId",
-            "rid": "ri.ProviderApproval.serviceRequestId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProviderApproval.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1697,7 +1887,7 @@
     "ServiceRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1709,17 +1899,26 @@
           "apiName": "approvals",
           "cardinality": "MANY",
           "displayName": "approvals",
-          "linkTypeRid": "ri.ServiceRequest.service-request-to-provider-approval.ProviderApproval",
+          "linkTypeRid": "ri.ServiceRequest.service-request-has-approval.ProviderApproval",
           "objectTypeApiName": "ProviderApproval",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assignedProvider",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "assignedProvider",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.UtilityProvider.utility-provider-to-service-request.ServiceRequest",
-          "objectTypeApiName": "UtilityProvider",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.infra-utility-connect-to-repository-anchor.ServiceRequest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.infra-utility-connect-to-canonical-parent.ServiceRequest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1727,7 +1926,7 @@
         "aliases": [],
         "apiName": "ServiceRequest",
         "datasources": [],
-        "description": "A request submitted to a utility provider for connection of water, gas, electric, or telecom services at a site.",
+        "description": "A request to a utility provider for connection of water, gas, electric, or telecom service at a site.",
         "displayName": "Service Request",
         "icon": {
           "color": "#2D72D2",
@@ -1737,6 +1936,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1821,6 +2032,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "serviceType": {
             "dataType": {
               "type": "string"
@@ -1833,12 +2068,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "siteCoordinates": {
+          "siteLatitude": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "SiteCoordinates",
-            "rid": "ri.ServiceRequest.siteCoordinates",
+            "displayName": "SiteLatitude",
+            "rid": "ri.ServiceRequest.siteLatitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "siteLongitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SiteLongitude",
+            "rid": "ri.ServiceRequest.siteLongitude",
             "status": {
               "type": "active"
             },
@@ -1891,7 +2138,7 @@
     "UtilityActivationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1900,11 +2147,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceTest",
+          "apiName": "activationTest",
           "cardinality": "ONE",
-          "displayName": "sourceTest",
+          "displayName": "activationTest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActivationTest.activation-test-to-utility-activation-record.UtilityActivationRecord",
+          "linkTypeRid": "ri.ActivationTest.activation-test-completes-record.UtilityActivationRecord",
           "objectTypeApiName": "ActivationTest",
           "status": "ACTIVE"
         }
@@ -1913,7 +2160,7 @@
         "aliases": [],
         "apiName": "UtilityActivationRecord",
         "datasources": [],
-        "description": "The final output artifact confirming all utility services are live, meters installed, and tests passed.",
+        "description": "The final record confirming all utility services are live and meters installed for a site.",
         "displayName": "Utility Activation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1923,12 +2170,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activationTimestamp": {
+          "activationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ActivationTimestamp",
-            "rid": "ri.UtilityActivationRecord.activationTimestamp",
+            "displayName": "ActivationDate",
+            "rid": "ri.UtilityActivationRecord.activationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "allServicesLive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllServicesLive",
+            "rid": "ri.UtilityActivationRecord.allServicesLive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UtilityActivationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1995,48 +2266,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFullyActivated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFullyActivated",
-            "rid": "ri.UtilityActivationRecord.isFullyActivated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "metersInstalled": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MetersInstalled",
-            "rid": "ri.UtilityActivationRecord.metersInstalled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "servicesConnected": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ServicesConnected",
-            "rid": "ri.UtilityActivationRecord.servicesConnected",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siteId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SiteId",
-            "rid": "ri.UtilityActivationRecord.siteId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UtilityActivationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UtilityActivationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.UtilityActivationRecord.statusLabel",
             "status": {
               "type": "active"
             },
@@ -2077,7 +2336,7 @@
     "UtilityProvider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2086,11 +2345,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "receivedRequests",
+          "apiName": "approvalsGranted",
           "cardinality": "MANY",
-          "displayName": "receivedRequests",
-          "linkTypeRid": "ri.UtilityProvider.utility-provider-to-service-request.ServiceRequest",
-          "objectTypeApiName": "ServiceRequest",
+          "displayName": "approvalsGranted",
+          "linkTypeRid": "ri.UtilityProvider.provider-grants-approval.ProviderApproval",
+          "objectTypeApiName": "ProviderApproval",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2357,7 @@
         "aliases": [],
         "apiName": "UtilityProvider",
         "datasources": [],
-        "description": "An external utility company (water department, gas company, electric company, ISP) that provides connection services.",
+        "description": "A registered utility company or service provider that can approve and execute connections.",
         "displayName": "Utility Provider",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2367,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UtilityProvider.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2168,12 +2439,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.UtilityProvider.isActive",
+            "displayName": "IsRegistered",
+            "rid": "ri.UtilityProvider.isRegistered",
             "status": {
               "type": "active"
             },
@@ -2192,6 +2463,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UtilityProvider.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "providerName": {
             "dataType": {
               "type": "string"
@@ -2204,12 +2487,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseTimeHours": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ResponseTimeHours",
-            "rid": "ri.UtilityProvider.responseTimeHours",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UtilityProvider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,6 +2541,132 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "infraUtilityConnectGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "infraUtilityConnectGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.infra-utility-connect-to-repository-anchor.ServiceRequest",
+          "objectTypeApiName": "ServiceRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "infraUtilityConnectDomainItems",
+          "cardinality": "MANY",
+          "displayName": "infraUtilityConnectDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.infra-utility-connect-to-canonical-parent.ServiceRequest",
+          "objectTypeApiName": "ServiceRequest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
@@ -2268,44 +2677,40 @@
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

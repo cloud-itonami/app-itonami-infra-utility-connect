@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-infra-utility-connect under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objServiceRequest = defineObject({
   apiName: "ServiceRequest",
   displayName: "Service Request",
   pluralDisplayName: "Service Requests",
-  description: "A request submitted to a utility provider for connection of water, gas, electric, or telecom services at a site.",
+  description: "A request to a utility provider for connection of water, gas, electric, or telecom service at a site.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     serviceType: str(),
-    siteCoordinates: str(),
+    siteLatitude: dbl(),
+    siteLongitude: dbl(),
     mepSignoffId: str(),
     submittedAt: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -114,15 +162,17 @@ export const objProviderApproval = defineObject({
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    serviceRequestId: str(),
-    providerName: str(),
-    approvalTimestamp: ts(),
-    isApproved: bool(),
-    conditions: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    approvalStatus: str(),
+    grantedAt: ts(),
+    approvalConditions: str(),
+    isValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +182,23 @@ export const objMeterInstallation = defineObject({
   apiName: "MeterInstallation",
   displayName: "Meter Installation",
   pluralDisplayName: "Meter Installations",
-  description: "A record confirming installation and calibration of a utility meter at the site.",
+  description: "A record confirming installation and calibration of a utility meter.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    approvalId: str(),
     meterType: str(),
     serialNumber: str(),
     calibrationDate: ts(),
     isCalibrated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +208,23 @@ export const objActivationTest = defineObject({
   apiName: "ActivationTest",
   displayName: "Activation Test",
   pluralDisplayName: "Activation Tests",
-  description: "A test record verifying that all utility services are live and operational at the site.",
+  description: "A test record verifying that utility services are live and functional after meter installation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    installationId: str(),
     testResult: str(),
     testedAt: ts(),
-    allServicesLive: bool(),
-    defectCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flowRate: dbl(),
+    isPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +234,22 @@ export const objUtilityActivationRecord = defineObject({
   apiName: "UtilityActivationRecord",
   displayName: "Utility Activation Record",
   pluralDisplayName: "Utility Activation Records",
-  description: "The final output artifact confirming all utility services are live, meters installed, and tests passed.",
+  description: "The final record confirming all utility services are live and meters installed for a site.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    activationTimestamp: ts(),
-    servicesConnected: int(),
-    metersInstalled: int(),
-    isFullyActivated: bool(),
-    siteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activationDate: ts(),
+    allServicesLive: bool(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,7 +259,7 @@ export const objUtilityProvider = defineObject({
   apiName: "UtilityProvider",
   displayName: "Utility Provider",
   pluralDisplayName: "Utility Providers",
-  description: "An external utility company (water department, gas company, electric company, ISP) that provides connection services.",
+  description: "A registered utility company or service provider that can approve and execute connections.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -213,19 +268,21 @@ export const objUtilityProvider = defineObject({
     providerName: str(),
     serviceCategory: str(),
     licenseNumber: str(),
-    isActive: bool(),
-    responseTimeHours: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRegistered: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkServiceRequestToProviderApproval = defineLink({
-  apiName: "serviceRequestToProviderApproval",
+export const linkServiceRequestHasApproval = defineLink({
+  apiName: "serviceRequestHasApproval",
   one: {
     object: objServiceRequest,
     metadata: {
@@ -238,63 +295,63 @@ export const linkServiceRequestToProviderApproval = defineLink({
   toMany: {
     object: objProviderApproval,
     metadata: {
-      apiName: "originatingRequest",
-      displayName: "originatingRequest",
-      pluralDisplayName: "originatingRequest",
+      apiName: "serviceRequest",
+      displayName: "serviceRequest",
+      pluralDisplayName: "serviceRequest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProviderApprovalToMeterInstallation = defineLink({
-  apiName: "providerApprovalToMeterInstallation",
+export const linkApprovalEnablesMeterInstall = defineLink({
+  apiName: "approvalEnablesMeterInstall",
   one: {
     object: objProviderApproval,
     metadata: {
-      apiName: "installations",
-      displayName: "installations",
-      pluralDisplayName: "installations",
+      apiName: "meterInstallations",
+      displayName: "meterInstallations",
+      pluralDisplayName: "meterInstallations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMeterInstallation,
     metadata: {
-      apiName: "authorizingApproval",
-      displayName: "authorizingApproval",
-      pluralDisplayName: "authorizingApproval",
+      apiName: "approval",
+      displayName: "approval",
+      pluralDisplayName: "approval",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMeterInstallationToActivationTest = defineLink({
-  apiName: "meterInstallationToActivationTest",
+export const linkMeterInstallRequiresTest = defineLink({
+  apiName: "meterInstallRequiresTest",
   one: {
     object: objMeterInstallation,
     metadata: {
-      apiName: "tests",
-      displayName: "tests",
-      pluralDisplayName: "tests",
+      apiName: "activationTests",
+      displayName: "activationTests",
+      pluralDisplayName: "activationTests",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objActivationTest,
     metadata: {
-      apiName: "verifiedInstallation",
-      displayName: "verifiedInstallation",
-      pluralDisplayName: "verifiedInstallation",
+      apiName: "meterInstallation",
+      displayName: "meterInstallation",
+      pluralDisplayName: "meterInstallation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActivationTestToUtilityActivationRecord = defineLink({
-  apiName: "activationTestToUtilityActivationRecord",
+export const linkActivationTestCompletesRecord = defineLink({
+  apiName: "activationTestCompletesRecord",
   one: {
     object: objActivationTest,
     metadata: {
@@ -307,36 +364,82 @@ export const linkActivationTestToUtilityActivationRecord = defineLink({
   toMany: {
     object: objUtilityActivationRecord,
     metadata: {
-      apiName: "sourceTest",
-      displayName: "sourceTest",
-      pluralDisplayName: "sourceTest",
+      apiName: "activationTest",
+      displayName: "activationTest",
+      pluralDisplayName: "activationTest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkUtilityProviderToServiceRequest = defineLink({
-  apiName: "utilityProviderToServiceRequest",
+export const linkProviderGrantsApproval = defineLink({
+  apiName: "providerGrantsApproval",
   one: {
     object: objUtilityProvider,
     metadata: {
-      apiName: "receivedRequests",
-      displayName: "receivedRequests",
-      pluralDisplayName: "receivedRequests",
+      apiName: "approvalsGranted",
+      displayName: "approvalsGranted",
+      pluralDisplayName: "approvalsGranted",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProviderApproval,
+    metadata: {
+      apiName: "provider",
+      displayName: "provider",
+      pluralDisplayName: "provider",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "infraUtilityConnectToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "infraUtilityConnectGovernedRecords",
+      displayName: "infraUtilityConnectGovernedRecords",
+      pluralDisplayName: "infraUtilityConnectGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objServiceRequest,
     metadata: {
-      apiName: "assignedProvider",
-      displayName: "assignedProvider",
-      pluralDisplayName: "assignedProvider",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "infraUtilityConnectToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "infraUtilityConnectDomainItems",
+      displayName: "infraUtilityConnectDomainItems",
+      pluralDisplayName: "infraUtilityConnectDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objServiceRequest,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSubmitServiceRequest = defineCreateObjectAction({
@@ -348,8 +451,8 @@ export const actionSubmitServiceRequest = defineCreateObjectAction({
   parameterConfiguration: {
     entityId: reqStr(),
     serviceType: reqStr(),
-    siteCoordinates: reqStr(),
-    mepSignoffId: reqStr(),
+    siteLatitude: reqDbl(),
+    siteLongitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +465,13 @@ export const actionGrantProviderApproval = defineCreateObjectAction({
   objectType: objProviderApproval,
   apiName: "grant-provider-approval",
   displayName: "Grant Provider Approval",
-  description: "Records a utility provider's approval or denial of a service request.",
+  description: "Records a utility provider's approval for a service request to proceed with connection.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    serviceRequestId: reqStr(),
-    providerName: reqStr(),
-    approvalTimestamp: reqTs(),
+    approvalStatus: reqStr(),
+    grantedAt: reqTs(),
+    approvalConditions: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +484,13 @@ export const actionRecordMeterInstallation = defineCreateObjectAction({
   objectType: objMeterInstallation,
   apiName: "record-meter-installation",
   displayName: "Record Meter Installation",
-  description: "Logs the installation and calibration of a utility meter at the site.",
+  description: "Logs the installation and calibration of a utility meter following provider approval.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    approvalId: reqStr(),
     meterType: reqStr(),
     serialNumber: reqStr(),
+    calibrationDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +503,13 @@ export const actionExecuteActivationTest = defineCreateObjectAction({
   objectType: objActivationTest,
   apiName: "execute-activation-test",
   displayName: "Execute Activation Test",
-  description: "Runs the final activation test to verify all utility services are live and operational.",
+  description: "Performs a functional test on installed meters to verify service availability.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    installationId: reqStr(),
     testResult: reqStr(),
     testedAt: reqTs(),
+    flowRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +522,13 @@ export const actionFinalizeUtilityActivation = defineCreateObjectAction({
   objectType: objUtilityActivationRecord,
   apiName: "finalize-utility-activation",
   displayName: "Finalize Utility Activation",
-  description: "Produces the final utility activation record confirming all services are connected and meters installed.",
+  description: "Creates the final activation record confirming all utility services are live.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    activationTimestamp: reqTs(),
-    servicesConnected: reqInt(),
-    metersInstalled: reqInt(),
+    activationDate: reqTs(),
+    allServicesLive: reqBool(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,7 +541,7 @@ export const actionRegisterUtilityProvider = defineCreateObjectAction({
   objectType: objUtilityProvider,
   apiName: "register-utility-provider",
   displayName: "Register Utility Provider",
-  description: "Registers a new utility provider entity in the coordination system.",
+  description: "Registers a new utility provider in the coordination system with licensing details.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace grantProviderApproval {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalTimestamp: {
-      displayName: 'ApprovalTimestamp';
+    approvalConditions: {
+      displayName: 'ApprovalConditions';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    conditions: {
-      displayName: 'Conditions';
+    approvalStatus: {
+      displayName: 'ApprovalStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,22 +59,28 @@ export namespace grantProviderApproval {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    grantedAt: {
+      displayName: 'GrantedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    isValid: {
+      displayName: 'IsValid';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    providerName: {
-      displayName: 'ProviderName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    serviceRequestId: {
-      displayName: 'ServiceRequestId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,14 @@ export namespace grantProviderApproval {
   };
 
   /**
-   * Records a utility provider's approval or denial of a service request.
+   * Records a utility provider's approval for a service request to proceed with connection.
    */
   export interface Params {
-    readonly approvalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly approvalConditions: ActionParam.PrimitiveType<'string'>;
 
-    readonly conditions?: ActionParam.PrimitiveType<'string'> | null;
+    readonly approvalStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace grantProviderApproval {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly providerName: ActionParam.PrimitiveType<'string'>;
+    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly serviceRequestId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace grantProviderApproval {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a utility provider's approval or denial of a service request.
+     * Records a utility provider's approval for a service request to proceed with connection.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: grantProviderApproval.Params,
@@ -132,29 +148,31 @@ export namespace grantProviderApproval {
 }
 
 /**
- * Records a utility provider's approval or denial of a service request.
+ * Records a utility provider's approval for a service request to proceed with connection.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} approvalTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [conditions]
+ * @param {ActionParam.PrimitiveType<"string">} approvalConditions
+ * @param {ActionParam.PrimitiveType<"string">} approvalStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"string">} serviceRequestId
+ * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface grantProviderApproval extends ActionDefinition<grantProviderApproval.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'grantProviderApproval';
-    description: "Records a utility provider's approval or denial of a service request.";
+    description: "Records a utility provider's approval for a service request to proceed with connection.";
     displayName: 'Grant Provider Approval';
     modifiedEntities: {
       ProviderApproval: {

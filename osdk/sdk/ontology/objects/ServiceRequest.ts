@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProviderApproval } from './ProviderApproval.js';
-import type { UtilityProvider } from './UtilityProvider.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace ServiceRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,18 +27,28 @@ export namespace ServiceRequest {
     | 'governanceStatus'
     | 'isActive'
     | 'mepSignoffId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serviceType'
-    | 'siteCoordinates'
+    | 'siteLatitude'
+    | 'siteLongitude'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly approvals: ProviderApproval.ObjectSet;
-    readonly assignedProvider: $SingleLinkAccessor<UtilityProvider>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +94,33 @@ export namespace ServiceRequest {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ServiceType'
      */
     readonly serviceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCoordinates'
+     *   display name: 'SiteLatitude'
      */
-    readonly siteCoordinates: $PropType['string'] | undefined;
+    readonly siteLatitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SiteLongitude'
+     */
+    readonly siteLongitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +169,7 @@ export interface ServiceRequest extends $ObjectTypeDefinition {
     strictProps: ServiceRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceRequest';
-    description: 'A request submitted to a utility provider for connection of water, gas, electric, or telecom services at a site.';
+    description: 'A request to a utility provider for connection of water, gas, electric, or telecom service at a site.';
     displayName: 'Service Request';
     icon: {
       type: 'blueprint';
@@ -148,19 +178,26 @@ export interface ServiceRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       approvals: $ObjectMetadata.Link<ProviderApproval, true>;
-      assignedProvider: $ObjectMetadata.Link<UtilityProvider, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +243,33 @@ export interface ServiceRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ServiceType'
        */
       serviceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCoordinates'
+       *   display name: 'SiteLatitude'
        */
-      siteCoordinates: $PropertyDef<'string', 'nullable', 'single'>;
+      siteLatitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SiteLongitude'
+       */
+      siteLongitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
