@@ -17,30 +17,43 @@ import type {
 
 export namespace UtilityActivationRecord {
   export type PropertyKeys =
-    | 'activationTimestamp'
+    | 'activationDate'
+    | 'allServicesLive'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFullyActivated'
-    | 'metersInstalled'
-    | 'servicesConnected'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceTest: $SingleLinkAccessor<ActivationTest>;
+    readonly activationTest: $SingleLinkAccessor<ActivationTest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivationTimestamp'
+     *   display name: 'ActivationDate'
      */
-    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    readonly activationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AllServicesLive'
+     */
+    readonly allServicesLive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +87,21 @@ export namespace UtilityActivationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsFullyActivated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFullyActivated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetersInstalled'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly metersInstalled: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServicesConnected'
+     *   display name: 'StatusLabel'
      */
-    readonly servicesConnected: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteId'
-     */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface UtilityActivationRecord extends $ObjectTypeDefinition {
     strictProps: UtilityActivationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'UtilityActivationRecord';
-    description: 'The final output artifact confirming all utility services are live, meters installed, and tests passed.';
+    description: 'The final record confirming all utility services are live and meters installed for a site.';
     displayName: 'Utility Activation Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface UtilityActivationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceTest: $ObjectMetadata.Link<ActivationTest, false>;
+      activationTest: $ObjectMetadata.Link<ActivationTest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +168,21 @@ export interface UtilityActivationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivationTimestamp'
+       *   display name: 'ActivationDate'
        */
-      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      activationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AllServicesLive'
+       */
+      allServicesLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +216,21 @@ export interface UtilityActivationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFullyActivated'
+       *   display name: 'OntologyVerificationState'
        */
-      isFullyActivated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetersInstalled'
+       *   display name: 'RepositoryAnchorId'
        */
-      metersInstalled: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServicesConnected'
+       *   display name: 'StatusLabel'
        */
-      servicesConnected: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteId'
-       */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

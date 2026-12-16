@@ -18,8 +18,8 @@ import type {
 
 export namespace MeterInstallation {
   export type PropertyKeys =
-    | 'approvalId'
     | 'calibrationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,28 +27,30 @@ export namespace MeterInstallation {
     | 'governanceStatus'
     | 'isCalibrated'
     | 'meterType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingApproval: $SingleLinkAccessor<ProviderApproval>;
-    readonly tests: ActivationTest.ObjectSet;
+    readonly activationTests: ActivationTest.ObjectSet;
+    readonly approval: $SingleLinkAccessor<ProviderApproval>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalId'
-     */
-    readonly approvalId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CalibrationDate'
      */
     readonly calibrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +93,18 @@ export namespace MeterInstallation {
      *   display name: 'MeterType'
      */
     readonly meterType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface MeterInstallation extends $ObjectTypeDefinition {
     strictProps: MeterInstallation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeterInstallation';
-    description: 'A record confirming installation and calibration of a utility meter at the site.';
+    description: 'A record confirming installation and calibration of a utility meter.';
     displayName: 'Meter Installation';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface MeterInstallation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingApproval: $ObjectMetadata.Link<ProviderApproval, false>;
-      tests: $ObjectMetadata.Link<ActivationTest, true>;
+      activationTests: $ObjectMetadata.Link<ActivationTest, true>;
+      approval: $ObjectMetadata.Link<ProviderApproval, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +178,15 @@ export interface MeterInstallation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalId'
-       */
-      approvalId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CalibrationDate'
        */
       calibrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +229,18 @@ export interface MeterInstallation extends $ObjectTypeDefinition {
        *   display name: 'MeterType'
        */
       meterType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

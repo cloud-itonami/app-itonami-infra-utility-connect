@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceRequest } from './ServiceRequest.js';
 import type { MeterInstallation } from './MeterInstallation.js';
+import type { UtilityProvider } from './UtilityProvider.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +19,46 @@ import type {
 
 export namespace ProviderApproval {
   export type PropertyKeys =
-    | 'approvalTimestamp'
-    | 'conditions'
+    | 'approvalConditions'
+    | 'approvalStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'providerName'
-    | 'serviceRequestId'
+    | 'grantedAt'
+    | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly installations: MeterInstallation.ObjectSet;
-    readonly originatingRequest: $SingleLinkAccessor<ServiceRequest>;
+    readonly meterInstallations: MeterInstallation.ObjectSet;
+    readonly provider: $SingleLinkAccessor<UtilityProvider>;
+    readonly serviceRequest: $SingleLinkAccessor<ServiceRequest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalTimestamp'
+     *   display name: 'ApprovalConditions'
      */
-    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    readonly approvalConditions: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Conditions'
+     *   display name: 'ApprovalStatus'
      */
-    readonly conditions: $PropType['string'] | undefined;
+    readonly approvalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,27 @@ export namespace ProviderApproval {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'GrantedAt'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'IsValid'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceRequestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceRequestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,14 +164,15 @@ export interface ProviderApproval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      installations: $ObjectMetadata.Link<MeterInstallation, true>;
-      originatingRequest: $ObjectMetadata.Link<ServiceRequest, false>;
+      meterInstallations: $ObjectMetadata.Link<MeterInstallation, true>;
+      provider: $ObjectMetadata.Link<UtilityProvider, false>;
+      serviceRequest: $ObjectMetadata.Link<ServiceRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +181,21 @@ export interface ProviderApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalTimestamp'
+       *   display name: 'ApprovalConditions'
        */
-      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvalConditions: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Conditions'
+       *   display name: 'ApprovalStatus'
        */
-      conditions: $PropertyDef<'string', 'nullable', 'single'>;
+      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +229,27 @@ export interface ProviderApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'GrantedAt'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'IsValid'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceRequestId'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceRequestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,14 +18,16 @@ import type {
 
 export namespace ActivationTest {
   export type PropertyKeys =
-    | 'allServicesLive'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'flowRate'
     | 'governanceStatus'
-    | 'installationId'
+    | 'isPassed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'testedAt'
     | 'testResult'
     | 'updatedAt'
@@ -33,28 +35,22 @@ export namespace ActivationTest {
 
   export interface Links {
     readonly activationRecords: UtilityActivationRecord.ObjectSet;
-    readonly verifiedInstallation: $SingleLinkAccessor<MeterInstallation>;
+    readonly meterInstallation: $SingleLinkAccessor<MeterInstallation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllServicesLive'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allServicesLive: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +72,33 @@ export namespace ActivationTest {
     /**
      *   property status: active
      *
+     *   display name: 'FlowRate'
+     */
+    readonly flowRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstallationId'
+     *   display name: 'IsPassed'
      */
-    readonly installationId: $PropType['string'] | undefined;
+    readonly isPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface ActivationTest extends $ObjectTypeDefinition {
     strictProps: ActivationTest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActivationTest';
-    description: 'A test record verifying that all utility services are live and operational at the site.';
+    description: 'A test record verifying that utility services are live and functional after meter installation.';
     displayName: 'Activation Test';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface ActivationTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       activationRecords: $ObjectMetadata.Link<UtilityActivationRecord, true>;
-      verifiedInstallation: $ObjectMetadata.Link<MeterInstallation, false>;
+      meterInstallation: $ObjectMetadata.Link<MeterInstallation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +178,15 @@ export interface ActivationTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllServicesLive'
+       *   display name: 'CanonicalTargetId'
        */
-      allServicesLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +208,33 @@ export interface ActivationTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlowRate'
+       */
+      flowRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstallationId'
+       *   display name: 'IsPassed'
        */
-      installationId: $PropertyDef<'string', 'nullable', 'single'>;
+      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

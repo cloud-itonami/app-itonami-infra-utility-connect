@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace finalizeUtilityActivation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activationTimestamp: {
-      displayName: 'ActivationTimestamp';
+    activationDate: {
+      displayName: 'ActivationDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    allServicesLive: {
+      displayName: 'AllServicesLive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,28 +59,22 @@ export namespace finalizeUtilityActivation {
       nullable: false;
       type: 'string';
     };
-    isFullyActivated: {
-      displayName: 'IsFullyActivated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    metersInstalled: {
-      displayName: 'MetersInstalled';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    servicesConnected: {
-      displayName: 'ServicesConnected';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    siteId: {
-      displayName: 'SiteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +92,14 @@ export namespace finalizeUtilityActivation {
   };
 
   /**
-   * Produces the final utility activation record confirming all services are connected and meters installed.
+   * Creates the final activation record confirming all utility services are live.
    */
   export interface Params {
-    readonly activationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly activationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly allServicesLive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +111,11 @@ export namespace finalizeUtilityActivation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFullyActivated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly metersInstalled: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly servicesConnected: ActionParam.PrimitiveType<'integer'>;
-
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace finalizeUtilityActivation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produces the final utility activation record confirming all services are connected and meters installed.
+     * Creates the final activation record confirming all utility services are live.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: finalizeUtilityActivation.Params,
@@ -132,29 +140,30 @@ export namespace finalizeUtilityActivation {
 }
 
 /**
- * Produces the final utility activation record confirming all services are connected and meters installed.
+ * Creates the final activation record confirming all utility services are live.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} activationTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} activationDate
+ * @param {ActionParam.PrimitiveType<"boolean">} allServicesLive
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFullyActivated]
- * @param {ActionParam.PrimitiveType<"integer">} metersInstalled
- * @param {ActionParam.PrimitiveType<"integer">} servicesConnected
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface finalizeUtilityActivation extends ActionDefinition<finalizeUtilityActivation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'finalizeUtilityActivation';
-    description: 'Produces the final utility activation record confirming all services are connected and meters installed.';
+    description: 'Creates the final activation record confirming all utility services are live.';
     displayName: 'Finalize Utility Activation';
     modifiedEntities: {
       UtilityActivationRecord: {

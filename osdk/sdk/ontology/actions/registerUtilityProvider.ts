@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerUtilityProvider {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace registerUtilityProvider {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,17 +59,23 @@ export namespace registerUtilityProvider {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     providerName: {
       displayName: 'ProviderName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    responseTimeHours: {
-      displayName: 'ResponseTimeHours';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     serviceCategory: {
       displayName: 'ServiceCategory';
@@ -86,9 +98,11 @@ export namespace registerUtilityProvider {
   };
 
   /**
-   * Registers a new utility provider entity in the coordination system.
+   * Registers a new utility provider in the coordination system with licensing details.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +113,15 @@ export namespace registerUtilityProvider {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly licenseNumber: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly providerName: ActionParam.PrimitiveType<'string'>;
 
-    readonly responseTimeHours?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serviceCategory: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace registerUtilityProvider {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new utility provider entity in the coordination system.
+     * Registers a new utility provider in the coordination system with licensing details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerUtilityProvider.Params,
@@ -132,21 +148,23 @@ export namespace registerUtilityProvider {
 }
 
 /**
- * Registers a new utility provider entity in the coordination system.
+ * Registers a new utility provider in the coordination system with licensing details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
  * @param {ActionParam.PrimitiveType<"string">} licenseNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"double">} [responseTimeHours]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serviceCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace registerUtilityProvider {
 export interface registerUtilityProvider extends ActionDefinition<registerUtilityProvider.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerUtilityProvider';
-    description: 'Registers a new utility provider entity in the coordination system.';
+    description: 'Registers a new utility provider in the coordination system with licensing details.';
     displayName: 'Register Utility Provider';
     modifiedEntities: {
       UtilityProvider: {
